@@ -15,13 +15,13 @@
   /* ---------- Tema (Dark / Light) ---------- */
   var root = document.documentElement;
   var themeToggle = document.getElementById('themeToggle');
-  var saved = localStorage.getItem('theme');
-  if (saved) root.setAttribute('data-theme', saved);
+  var saved = localStorage.getItem('theme_v2');
+  root.setAttribute('data-theme', saved || 'light');
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      localStorage.setItem('theme_v2', next);
     });
   }
 
@@ -52,11 +52,11 @@
     if (reduceMotion) { if (numEl) numEl.innerHTML = '100<span>%</span>'; if (barEl) barEl.style.width = '100%'; setTimeout(finish, 300); }
     else {
       var run = setInterval(function () {
-        p += Math.max(1, Math.round((100 - p) * 0.12));
-        if (p >= 100) { p = 100; clearInterval(run); setTimeout(finish, 350); }
+        p += Math.max(8, Math.round((100 - p) * 0.35));
+        if (p >= 100) { p = 100; clearInterval(run); setTimeout(finish, 120); }
         if (numEl) numEl.innerHTML = p + '<span>%</span>';
         if (barEl) barEl.style.width = p + '%';
-      }, 90);
+      }, 20);
     }
   }
 
@@ -85,7 +85,7 @@
   /* ---------- Typing effect ---------- */
   var typedEl = document.getElementById('typed');
   if (typedEl) {
-    var phrases = ['Data Analyst', 'Machine Learning & Network Analyst', 'Informatics Student'];
+    var phrases = ['AI Engineer', 'Machine Learning Engineer', 'Data Scientist', 'Fullstack Developer'];
     var pi = 0, ci = 0, deleting = false;
     (function type() {
       var word = phrases[pi];
@@ -404,26 +404,47 @@
       ],
       links: { repo: 'https://github.com/ArleneNero/deteksi-buzzer-terkoordinasi', dashboard: 'https://github.com/ArleneNero/dashboard-sistem-deteksi-buzzer-igrs', live: 'https://dashboard-sistem-deteksi-buzzer-igrs.streamlit.app/' }
     },
-    museum: {
-      title: "Nusantara Museum 3D",
-      category: "INTERACTIVE WEB 3D · GENERATIVE AI",
+    hakpekerja: {
+      title: "Hak Ketenagakerjaan AI",
+      category: "AI ENGINEERING · RAG CHATBOT",
       year: '2026',
-      glyph: '🏛️',
-      accent: '#9b6bff',
-      img: 'img/museum.jpg',
-      video: 'https://drive.google.com/file/d/1Yz5195NhR6RrNzu5cxKh3KMTSQcq8OVW/view?usp=drive_link',
-      tagline: "Explore Indonesian culture through a navigable 3D museum and an AI-powered virtual historian.",
-      overview: 'A web-based 3D museum experience with character exploration and several cultural exhibition zones. It features a Gemini-powered AI Historian Chatbot with cross-model fallback and prompt-injection protection, backed by a Node/Express backend and Docker deployment via Cloud Build.',
+      glyph: '⚖️',
+      accent: '#2563eb',
+      img: 'img/hak-pekerja-1.jpg',
+      slides: ['img/hak-pekerja-1.jpg', 'img/hak-pekerja-2.jpg', 'img/hak-pekerja-3.jpg'],
+      tagline: "An AI-powered labor-law RAG assistant delivering grounded answers on Indonesian employment rights.",
+      overview: 'A TypeScript and React legal-information chatbot built with Retrieval-Augmented Generation (RAG) and semantic search. It retrieves relevant provisions from Indonesian labor regulations (including PP Nomor 35 Tahun 2021) to provide grounded, citation-backed responses on employee rights and workplace compliance.',
       features: [
-        'Interactive 3D world (Three.js / React Three Fiber) with multiple zones.',
-        'AI Historian Chatbot (Gemini API) as a virtual curator.',
-        'Cross-model fallback & prompt-injection protection.',
-        'Node/Express backend and Docker deployment (Cloud Build).'
+        'Semantic search retrieval pipeline over 11 official Indonesian labor-law documents.',
+        'Grounded LLM response generation with inline legal citation badges.',
+        'Interactive Rujukan Regulasi modal linking to official JDIH / BPK references.',
+        'Clean TypeScript & React chat interface with guest mode & history.'
       ],
-      metrics: [{ v: '3D', l: 'Interactive web' }, { v: 'AI', l: 'Curator chatbot' }, { v: 'Zones', l: 'Exhibitions' }, { v: 'Docker', l: 'Deployment' }],
-      facts: [{ k: 'Role', v: 'Fullstack · AI Integrator' }, { k: 'Category', v: 'Cultural Education Game' }, { k: 'Year', v: '2026' }],
-      stack: ['React', 'Three.js', 'R3F', 'Node.js', 'Gemini API', 'Docker'],
-      links: { video: 'https://drive.google.com/file/d/1Yz5195NhR6RrNzu5cxKh3KMTSQcq8OVW/view?usp=drive_link' }
+      metrics: [{ v: 'RAG', l: 'Architecture' }, { v: '11 Docs', l: 'Indexed regulations' }, { v: 'Cited', l: 'Pasal & PDF page' }, { v: 'Live', l: 'Production web app' }],
+      facts: [{ k: 'Role', v: 'AI Engineer' }, { k: 'Domain', v: 'Indonesian Labor Law' }, { k: 'Year', v: '2026' }],
+      stack: ['TypeScript', 'React', 'RAG', 'LLM', 'Semantic Search'],
+      links: { live: 'https://hak-ketenagakerjaan-ai.web.id/', repo: 'https://github.com/ArleneNero/Hak-Pekerja-AI-Chatbot-RAG' }
+    },
+    ubllostfound: {
+      title: "UBL Lost & Found",
+      category: "FULLSTACK WEB · CAMPUS UTILITY",
+      year: '2026',
+      glyph: '🔍',
+      accent: '#2563eb',
+      img: 'img/ubl-lostfound-1.jpg',
+      slides: ['img/ubl-lostfound-1.jpg', 'img/ubl-lostfound-2.jpg'],
+      tagline: "A centralized campus web portal for reporting, browsing, and reclaiming lost and found items at UBL.",
+      overview: 'A fullstack web application designed as a campus utility for Universitas Budi Luhur students, staff, and guests. Users can browse newly found items, filter by category, check active Pos Pelayanan pickup locations, and coordinate verified item recovery.',
+      features: [
+        'Role-based access for Mahasiswa, Petugas, and Mode Tamu (no login required to browse).',
+        'Searchable & categorized catalog of found items (Elektronik, Tas, Dompet, Kunci, KTM).',
+        'Pos Pelayanan status & location details for campus item pickup.',
+        'Responsive React UI/UX tailored for fast mobile and desktop access.'
+      ],
+      metrics: [{ v: 'Campus', l: 'Target scope' }, { v: '3 Roles', l: 'Mahasiswa · Petugas · Tamu' }, { v: 'Catalog', l: 'Search & categories' }, { v: 'Live', l: 'Production web app' }],
+      facts: [{ k: 'Role', v: 'Fullstack Developer' }, { k: 'Campus', v: 'Universitas Budi Luhur' }, { k: 'Year', v: '2026' }],
+      stack: ['JavaScript', 'React', 'Web App', 'UI/UX'],
+      links: { live: 'https://lostandfound-budiluhur.web.id/', repo: 'https://github.com/ArleneNero/UBL-Lost-and-Found' }
     },
     retail: {
       title: "Retail Crisis & Recovery",
@@ -574,6 +595,19 @@
       if (!down) return;
       down = false; viewport.classList.remove('is-grabbing');
     });
+
+    var btnPrev = document.getElementById('workPrev');
+    var btnNext = document.getElementById('workNext');
+    if (btnPrev) {
+      btnPrev.addEventListener('click', function () {
+        viewport.scrollBy({ left: -540, behavior: 'smooth' });
+      });
+    }
+    if (btnNext) {
+      btnNext.addEventListener('click', function () {
+        viewport.scrollBy({ left: 540, behavior: 'smooth' });
+      });
+    }
   }
 
   /* ---------- Modal studi kasus ---------- */
@@ -587,41 +621,49 @@
       elScroll = $('pmScroll'),
       elSlides = $('pmSlides'), elSlidesTrack = $('pmSlidesTrack'), elSlidesCount = $('pmSlidesCount');
     var lastFocus = null;
-    var awardCertificates = {
-      mental: {
-        src: 'img/certificates/palcomtech-2026.png',
+    var AWARDS = {
+      palcomtech: {
+        category: 'CONFERENCE · 1ST BEST INNOVATION',
+        year: '30 Jul 2026',
         title: '1st Best Innovation Award',
-        award: 'Computer Science and Informatics category for the Hybrid Evidence Engine & Cascade XGBoost research project.',
-        organizer: '2nd PalComTech Student Conference 2026',
-        date: '30 July 2026',
-        alt: 'Official PalComTech 2026 1st Best Innovation Award certificate awarded to the research team'
+        tagline: 'National recognition in Computer Science & Informatics at the 2nd PalComTech Student Conference 2026 ("Accelerating AI-Powered Digital Innovation Towards Sustainable Business Excellence").',
+        certSrc: 'img/certificates/palcomtech-2026-full.jpg',
+        certHref: 'img/certificates/palcomtech-2026-full.jpg',
+        certAlt: 'Certificate of Achievement — 1st Best Innovation Award at 2nd PalComTech Student Conference 2026',
+        certTitle: '1st Best Innovation Award — Bidang Ilmu Komputer dan Informatika',
+        certAward: 'Awarded to Muhammad Ariefsyah, Muhammad Rafly, Muhammad Caesar Hargianto, and Merry Anggraeni (Credential: 2896/IPCT/R/VIII/2026).',
+        certOrganizer: 'Institut Teknologi dan Bisnis PalComTech (Palembang) · Seminar Nasional Mahasiswa',
+        certDate: '30 July 2026'
       },
-      retail: {
-        src: 'img/certificates/dqlab-top100-2026.png',
+      smartmove: {
+        category: 'COMPETITION · TOP 15 SEMIFINALIST',
+        year: '20 Oct 2026',
+        title: 'Top 15 Semifinalist — Smart Move Challenge 2026',
+        tagline: 'Recognized among the Top 15 Semifinalist teams in PT MRT Jakarta\'s Smart Move Challenge 2026 ("Shaping Future Urban Mobility for 500 Years of Jakarta").',
+        certSrc: 'img/certificates/smart-move-2026.png',
+        certHref: 'img/certificates/smart-move-2026.pdf',
+        certAlt: 'Certificate of Achievement — Top 15 Semifinalist Smart Move Challenge 2026 by MRT Jakarta',
+        certTitle: 'Top 15 Semifinalist — Smart Move Challenge 2026',
+        certAward: 'Recognized for ideas, creativity, and contributions toward smarter urban mobility solutions for Jakarta.',
+        certOrganizer: 'PT MRT Jakarta (Perseroda)',
+        certDate: '20 October 2026'
+      },
+      dqlab: {
+        category: 'HACKATHON · TOP 100 FINALIST',
+        year: '9 May 2026',
         title: 'Top 100 Finalist — Rank #89 of 464',
-        award: 'Retail Crisis & Recovery Visualization Challenge using Python.',
-        organizer: 'DQLab × UjiKompetensi',
-        date: '9 May 2026',
-        alt: 'Official DQLab Top 100 hackathon certificate showing rank 89 out of 464 participants'
+        tagline: 'Selected among top-performing participants in the DQLab × Xeratic Retail Crisis & Recovery Visualization Challenge using Python.',
+        certSrc: 'img/certificates/dqlab-top100-2026.png?v=20261216',
+        certHref: 'img/certificates/dqlab-top100-2026.pdf',
+        certAlt: 'Certificate of Achievement — Top 100 Finalist Rank #89 out of 464 Participants (DQLab 2026)',
+        certTitle: 'Top 100 Finalist (Rank #89 out of 464 Participants)',
+        certAward: 'Demonstrated mastery in end-to-end Python data pipelines, analysis, dashboard development, and strategic insights (ID: #DQLABHCK100V2TLAEVD).',
+        certOrganizer: 'DQLab × UjiKompetensi.com × Xeratic',
+        certDate: '9 May 2026'
       }
     };
-    var certPanel = document.getElementById('pmCertificate');
-    var certKick = document.getElementById('pmKick');
-    var showCertificate = function (key, trigger) {
-      var fromAchievement = trigger && trigger.closest && trigger.closest('.award-block');
-      var cert = fromAchievement ? awardCertificates[key] : null;
-      if (!certPanel) return;
-      certPanel.hidden = !cert;
-      if (certKick) certKick.textContent = cert ? 'Award & Project Case Study' : 'Project Case Study';
-      if (!cert) return;
-      document.getElementById('pmCertImg').src = cert.src;
-      document.getElementById('pmCertImg').alt = cert.alt;
-      document.getElementById('pmCertLink').href = cert.src;
-      document.getElementById('pmCertTitle').textContent = cert.title;
-      document.getElementById('pmCertAward').textContent = cert.award;
-      document.getElementById('pmCertOrganizer').textContent = cert.organizer;
-      document.getElementById('pmCertDate').textContent = cert.date;
-    };
+    var certPanel = $('pmCertificate');
+    var certKick = $('pmKick');
 
 
     var titleHTML = function (t) {
@@ -745,8 +787,48 @@
     var open = function (key, trigger) {
       var p = PROJECTS[key]; if (!p) return;
       lastFocus = trigger || null;
+      modal.classList.remove('is-award-only');
+      if (certPanel) certPanel.hidden = true;
+      if (certKick) certKick.textContent = 'Project Case Study';
       fill(p);
-      showCertificate(key, trigger);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      if (elScroll) elScroll.scrollTop = 0;
+      var closeBtn = modal.querySelector('.pmodal__close');
+      if (closeBtn) closeBtn.focus();
+    };
+    var openAward = function (key, trigger) {
+      var a = AWARDS[key]; if (!a) return;
+      lastFocus = trigger || null;
+      if (elCoverVideo) elCoverVideo.pause();
+      if (elCoverIframe) elCoverIframe.src = 'about:blank';
+      modal.classList.add('is-award-only');
+      if (certKick) certKick.textContent = 'Award & Competition Certificate';
+      if (elCat) elCat.textContent = a.category;
+      if (elYear) elYear.textContent = a.year;
+      if (elTitle) elTitle.innerHTML = titleHTML(a.title);
+      if (elTag) elTag.textContent = a.tagline;
+      if (elLinks) {
+        elLinks.innerHTML = '';
+        elLinks.style.display = 'none';
+      }
+      if (certPanel) certPanel.hidden = false;
+      var certImg = $('pmCertImg');
+      if (certImg) {
+        certImg.src = a.certSrc;
+        certImg.alt = a.certAlt;
+      }
+      var certLink = $('pmCertLink');
+      if (certLink) certLink.href = a.certHref;
+      var certTitle = $('pmCertTitle');
+      if (certTitle) certTitle.textContent = a.certTitle;
+      var certAward = $('pmCertAward');
+      if (certAward) certAward.textContent = a.certAward;
+      var certOrganizer = $('pmCertOrganizer');
+      if (certOrganizer) certOrganizer.textContent = a.certOrganizer;
+      var certDate = $('pmCertDate');
+      if (certDate) certDate.textContent = a.certDate;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('modal-open');
@@ -767,7 +849,7 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
-    // Buka dari kartu galeri + kartu award
+    // Buka dari kartu galeri
     document.querySelectorAll('[data-project]').forEach(function (el) {
       el.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('a')) return;
@@ -776,6 +858,17 @@
       el.addEventListener('keydown', function (e) {
         if (e.target.closest && e.target.closest('a')) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.getAttribute('data-project'), el); }
+      });
+    });
+    // Buka dari kartu award
+    document.querySelectorAll('[data-award]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        openAward(el.getAttribute('data-award'), el);
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAward(el.getAttribute('data-award'), el); }
       });
     });
     // Tutup
@@ -1195,23 +1288,23 @@
     },
     'Three.js': {
       prof: 'Advanced | Web 3D Graphics',
-      project: 'museum',
-      projTitle: 'Nusantara Museum 3D',
-      desc: 'Designed an interactive virtual 3D museum world with collision bounds, lighting zones, and cultural showcase zones.',
+      project: null,
+      projTitle: 'Interactive Web 3D Scenes',
+      desc: 'Built interactive browser 3D scenes using Three.js and React Three Fiber with spatial lighting and navigation bounds.',
       metrics: '3D Web Scene Engine'
     },
     'Node.js': {
       prof: 'Advanced | Backend API Integration',
-      project: 'museum',
-      projTitle: 'Nusantara Museum 3D',
-      desc: 'Structured backend Express routers to query the Gemini API curator chatbot, integrating guardrails and prompt validations.',
+      project: 'xiaomimi',
+      projTitle: 'Xiaomimi Matcha — Hybrid RAG Chatbot',
+      desc: 'Structured backend Express routers in Node.js to power hybrid RAG retrieval and query the Gemini API with prompt validations.',
       metrics: 'Secure API Middleware'
     },
     'Docker': {
       prof: 'Advanced | DevOps Containerization',
-      project: 'museum',
-      projTitle: 'Nusantara Museum 3D',
-      desc: 'Packaged microservices into Docker containers for reliable builds and server deployments via Google Cloud Build.',
+      project: null,
+      projTitle: 'Containerized Web Services',
+      desc: 'Packaged backend microservices into Docker containers for reproducible builds and automated cloud deployments.',
       metrics: 'Containerized Deployment Flow'
     },
     'Gephi': {
@@ -1258,10 +1351,10 @@
     },
     'Gemini API': {
       prof: 'Advanced | LLM Integration',
-      project: 'museum',
-      projTitle: 'Nusantara Museum 3D',
-      desc: 'Integrated Google Gemini API to power the interactive 3D museum virtual curator chatbot, designing custom system prompts and response guardrails.',
-      metrics: 'AI-driven Virtual Curator backend'
+      project: 'xiaomimi',
+      projTitle: 'Xiaomimi Matcha — Hybrid RAG Chatbot',
+      desc: 'Integrated Google Gemini API to power a knowledge-grounded hybrid RAG assistant with custom system prompts and out-of-scope guardrails.',
+      metrics: 'Grounded Hybrid RAG Backend'
     }
   };
 
@@ -1357,7 +1450,7 @@
       title: 'Programming',
       axisIndex: 3,
       skills: 'Python, Three.js, Node.js, Docker, Streamlit, Gemini API',
-      projects: 'Nusantara Museum 3D, IGRS Dashboard App',
+      projects: 'Hak Ketenagakerjaan AI, UBL Lost & Found, Xiaomimi Matcha',
       metrics: 'Avg Proficiency: 82% | 6 Production Tools Integrated',
       desc: 'Building interactive user interfaces, virtual 3D web spaces (WebGL), data dashboards, and containerized backend services to serve machine learning models to end-users.'
     }
