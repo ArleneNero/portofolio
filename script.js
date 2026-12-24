@@ -420,7 +420,7 @@
         'Locked risk assessment: the LLM explains the result, it never changes the category.',
         'RAG over 4 official air-quality documents, with plain-language answers and honest data labeling.'
       ],
-      metrics: [{ v: 'Langflow', l: 'Agent workflow' }, { v: '8/8', l: 'Acceptance tests' }, { v: '4 Docs', l: 'RAG regulations' }, { v: 'Live', l: 'Production web app' }],
+      metrics: [{ v: 'Langflow', l: 'Agent workflow' }, { v: '18', l: 'City points monitored' }, { v: '4 Docs', l: 'RAG regulations' }, { v: 'Live', l: 'Production web app' }],
       facts: [{ k: 'Role', v: 'AI Engineer' }, { k: 'Program', v: 'IBM SkillsBuild Capstone' }, { k: 'Year', v: '2026' }],
       stack: ['Python', 'Langflow', 'RAG', 'LLM', 'Next.js', 'TypeScript'],
       links: { live: 'https://napas-aman-ai.vercel.app', repo: 'https://github.com/ArleneNero/Napas-Aman-AI' }
