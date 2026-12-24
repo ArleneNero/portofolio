@@ -404,6 +404,27 @@
       ],
       links: { repo: 'https://github.com/ArleneNero/deteksi-buzzer-terkoordinasi', dashboard: 'https://github.com/ArleneNero/dashboard-sistem-deteksi-buzzer-igrs', live: 'https://dashboard-sistem-deteksi-buzzer-igrs.streamlit.app/' }
     },
+    napasaman: {
+      title: "NapasAman AI",
+      category: "AI AGENT · LANGFLOW WORKFLOW",
+      year: '2026',
+      glyph: '🌬️',
+      accent: '#38bdf8',
+      img: 'img/napasaman-1.jpg',
+      slides: ['img/napasaman-1.jpg', 'img/napasaman-2.jpg'],
+      tagline: "An air-quality decision assistant for Indonesia with deterministic guardrails and RAG-grounded recommendations.",
+      overview: 'IBM SkillsBuild x Universitas Budi Luhur capstone. A Next.js web portal on Vercel calls a Langflow multi-agent workflow that checks emergency symptoms first, resolves Indonesian locations against a verified gazetteer, reads Open-Meteo air-quality data, locks the risk category in deterministic components, and grounds recommendations in official regulation documents retrieved through RAG.',
+      features: [
+        'Deterministic emergency guardrail routing severe symptoms straight to medical help or the ER.',
+        'Verified location resolution distinguishing explicit regions, landmarks, and ambiguous place names.',
+        'Locked risk assessment: the LLM explains the result, it never changes the category.',
+        'RAG over 4 official air-quality documents, with plain-language answers and honest data labeling.'
+      ],
+      metrics: [{ v: 'Langflow', l: 'Agent workflow' }, { v: '8/8', l: 'Acceptance tests' }, { v: '4 Docs', l: 'RAG regulations' }, { v: 'Live', l: 'Production web app' }],
+      facts: [{ k: 'Role', v: 'AI Engineer' }, { k: 'Program', v: 'IBM SkillsBuild Capstone' }, { k: 'Year', v: '2026' }],
+      stack: ['Python', 'Langflow', 'RAG', 'LLM', 'Next.js', 'TypeScript'],
+      links: { live: 'https://napas-aman-ai.vercel.app', repo: 'https://github.com/ArleneNero/Napas-Aman-AI' }
+    },
     hakpekerja: {
       title: "Hak Ketenagakerjaan AI",
       category: "AI ENGINEERING · RAG CHATBOT",
